@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Assistant Interface - AI Internship Recommender</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Faiinterns3598back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header Section -->
+    <header class="bg-surface shadow-sm border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-text-primary">AI Internship Recommender</h1>
+                        <p class="text-sm text-text-secondary">PM Internship Scheme Portal</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-text-secondary" id="selectedLanguageDisplay">English</span>
+                        <button onclick="window.location.href='language_selection.html'" class="text-sm text-primary hover:text-primary-700 transition-smooth focus-ring rounded px-2 py-1">
+                            Change Language
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://images.pexels.com/photos/8849295/pexels-photo-8849295.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Government of India Emblem" class="w-8 h-8 object-contain" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <span class="text-sm font-medium text-text-secondary">Govt. of India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Progress Indicator -->
+        <section class="mb-8">
+            <div class="bg-surface rounded-lg shadow-card p-6">
+                <h2 class="text-lg font-semibold text-text-primary mb-4">Internship Matching Progress</h2>
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2" id="step-education">
+                            <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-medium">1</div>
+                            <span class="text-sm font-medium text-primary">Education</span>
+                        </div>
+                        <div class="w-8 h-0.5 bg-border"></div>
+                        <div class="flex items-center space-x-2" id="step-skills">
+                            <div class="w-8 h-8 rounded-full bg-border text-text-muted flex items-center justify-center text-sm font-medium">2</div>
+                            <span class="text-sm text-text-muted">Skills</span>
+                        </div>
+                        <div class="w-8 h-0.5 bg-border"></div>
+                        <div class="flex items-center space-x-2" id="step-interests">
+                            <div class="w-8 h-8 rounded-full bg-border text-text-muted flex items-center justify-center text-sm font-medium">3</div>
+                            <span class="text-sm text-text-muted">Interests</span>
+                        </div>
+                        <div class="w-8 h-0.5 bg-border"></div>
+                        <div class="flex items-center space-x-2" id="step-location">
+                            <div class="w-8 h-8 rounded-full bg-border text-text-muted flex items-center justify-center text-sm font-medium">4</div>
+                            <span class="text-sm text-text-muted">Location</span>
+                        </div>
+                    </div>
+                    <span class="text-sm text-text-secondary" id="progressText">Step 1 of 4</span>
+                </div>
+                <div class="w-full bg-border-light rounded-full h-2">
+                    <div class="bg-primary h-2 rounded-full transition-smooth" style="width: 25%" id="progressBar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversation Area -->
+        <section class="mb-8">
+            <div class="bg-surface rounded-lg shadow-card p-6 min-h-96">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold text-text-primary">Voice Assistant</h3>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+                        <span class="text-sm text-text-secondary">AI Assistant Active</span>
+                    </div>
+                </div>
+
+                <!-- Conversation Display -->
+                <div class="conversation-area mb-8 max-h-64 overflow-y-auto" id="conversationArea">
+                    <div class="space-y-4">
+                        <!-- AI Message -->
+                        <div class="flex items-start space-x-3">
+                            <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                            </div>
+                            <div class="bg-secondary-50 rounded-lg p-4 max-w-md">
+                                <p class="text-text-primary" id="aiMessage">Hello! I'm your AI assistant for finding the perfect PM Internship Scheme opportunity. Let's start by learning about your educational background. What is your current education level?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Input Area -->
+                <div class="text-center mb-6">
+                    <!-- Microphone Button -->
+                    <button id="microphoneBtn" class="w-24 h-24 bg-primary hover:bg-primary-700 rounded-full flex items-center justify-center transition-smooth focus-ring mx-auto mb-4 voice-ready" aria-label="Click to speak">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="micIcon">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Voice Status -->
+                    <div class="mb-4">
+                        <p class="text-sm font-medium text-text-primary mb-1" id="voiceStatus">Click the microphone to speak</p>
+                        <p class="text-xs text-text-secondary" id="voiceHint">Speak clearly in your selected language</p>
+                    </div>
+
+                    <!-- Real-time Speech Display -->
+                    <div class="bg-background border border-border rounded-lg p-4 min-h-16 mb-4" id="speechDisplay">
+                        <p class="text-text-muted italic" id="speechText">Your speech will appear here...</p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex justify-center space-x-4">
+                        <button id="confirmBtn" class="bg-secondary hover:bg-secondary-700 text-white px-6 py-2 rounded-lg transition-smooth focus-ring disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Confirm Response
+                        </button>
+                        <button id="retryBtn" class="bg-accent hover:bg-accent-600 text-white px-6 py-2 rounded-lg transition-smooth focus-ring">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manual Fallback Section -->
+        <section class="mb-8">
+            <div class="bg-surface rounded-lg shadow-card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-text-primary">Manual Input (Fallback)</h3>
+                    <button id="toggleManualBtn" class="text-sm text-primary hover:text-primary-700 transition-smooth focus-ring rounded px-2 py-1">
+                        Show Manual Options
+                    </button>
+                </div>
+
+                <div id="manualInputArea" class="hidden space-y-6">
+                    <!-- Education Level -->
+                    <div id="educationSection">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Education Level</label>
+                        <select id="educationSelect" class="w-full border border-border rounded-lg px-3 py-2 focus-ring bg-surface">
+                            <option value>Select your education level</option>
+                            <option value="high-school">High School (10th/12th)</option>
+                            <option value="diploma">Diploma</option>
+                            <option value="undergraduate">Undergraduate (Bachelor's)</option>
+                            <option value="postgraduate">Postgraduate (Master's)</option>
+                            <option value="phd">PhD/Doctorate</option>
+                        </select>
+                    </div>
+
+                    <!-- Skills -->
+                    <div id="skillsSection" class="hidden">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Skills (Select multiple)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="communication" class="skill-checkbox focus-ring" />
+                                <span class="text-sm">Communication</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="leadership" class="skill-checkbox focus-ring" />
+                                <span class="text-sm">Leadership</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="programming" class="skill-checkbox focus-ring" />
+                                <span class="text-sm">Programming</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="data-analysis" class="skill-checkbox focus-ring" />
+                                <span class="text-sm">Data Analysis</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="marketing" class="skill-checkbox focus-ring" />
+                                <span class="text-sm">Marketing</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="design" class="skill-checkbox focus-ring" />
+                                <span class="text-sm">Design</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Sector Interests -->
+                    <div id="interestsSection" class="hidden">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Sector Interests (Select multiple)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="technology" class="interest-checkbox focus-ring" />
+                                <span class="text-sm">Technology</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="healthcare" class="interest-checkbox focus-ring" />
+                                <span class="text-sm">Healthcare</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="finance" class="interest-checkbox focus-ring" />
+                                <span class="text-sm">Finance</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="education" class="interest-checkbox focus-ring" />
+                                <span class="text-sm">Education</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="manufacturing" class="interest-checkbox focus-ring" />
+                                <span class="text-sm">Manufacturing</span>
+                            </label>
+                            <label class="flex items-center space-x-2">
+                                <input type="checkbox" value="agriculture" class="interest-checkbox focus-ring" />
+                                <span class="text-sm">Agriculture</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Location Preferences -->
+                    <div id="locationSection" class="hidden">
+                        <label class="block text-sm font-medium text-text-primary mb-2">Location Preference</label>
+                        <select id="locationSelect" class="w-full border border-border rounded-lg px-3 py-2 focus-ring bg-surface">
+                            <option value>Select preferred location</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="delhi">Delhi</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="kolkata">Kolkata</option>
+                            <option value="hyderabad">Hyderabad</option>
+                            <option value="pune">Pune</option>
+                            <option value="ahmedabad">Ahmedabad</option>
+                            <option value="remote">Remote/Work from Home</option>
+                            <option value="any">Any Location</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button id="manualSubmitBtn" class="bg-primary hover:bg-primary-700 text-white px-8 py-3 rounded-lg transition-smooth focus-ring">
+                            Submit Manual Input
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Browser Compatibility Notice -->
+        <section id="compatibilityNotice" class="hidden">
+            <div class="bg-warning-50 border border-warning-100 rounded-lg p-4">
+                <div class="flex items-start space-x-3">
+                    <svg class="w-5 h-5 text-warning flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.728-.833-2.498 0L3.316 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                    </svg>
+                    <div>
+                        <h4 class="font-medium text-warning-600 mb-1">Voice Recognition Not Available</h4>
+                        <p class="text-sm text-warning-600">Your browser doesn't support voice recognition. Please use the manual input options below to continue.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-sm text-text-secondary mb-4 md:mb-0">
+                    © 2025 Government of India. All Rights Reserved.
+                </div>
+                <div class="flex items-center space-x-6 text-sm text-text-secondary">
+                    <a href="javascript:void(0)" class="hover:text-primary transition-smooth">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-smooth">Terms of Service</a>
+                    <a href="javascript:void(0)" class="hover:text-primary transition-smooth">Help</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Global variables
+    let currentStep = 1;
+    let totalSteps = 4;
+    let isListening = false;
+    let recognition = null;
+    let synth = window.speechSynthesis;
+    let selectedLanguage = 'en';
+    let selectedLanguageName = 'English';
+    let conversationData = {
+        education: '',
+        skills: [],
+        interests: [],
+        location: ''
+    };
+
+    // Enhanced language mapping for speech recognition and synthesis
+    const languageMapping = {
+        'en': { recognition: 'en-US', synthesis: 'en-US', name: 'English' },
+        'hi': { recognition: 'hi-IN', synthesis: 'hi-IN', name: 'Hindi' },
+        'ta': { recognition: 'ta-IN', synthesis: 'ta-IN', name: 'Tamil' },
+        'te': { recognition: 'te-IN', synthesis: 'te-IN', name: 'Telugu' },
+        'bn': { recognition: 'bn-IN', synthesis: 'bn-IN', name: 'Bengali' },
+        'kn': { recognition: 'kn-IN', synthesis: 'kn-IN', name: 'Kannada' },
+        'ml': { recognition: 'ml-IN', synthesis: 'ml-IN', name: 'Malayalam' },
+        'mr': { recognition: 'mr-IN', synthesis: 'mr-IN', name: 'Marathi' },
+        'gu': { recognition: 'gu-IN', synthesis: 'gu-IN', name: 'Gujarati' },
+        'pa': { recognition: 'pa-Guru-IN', synthesis: 'pa-IN', name: 'Punjabi' },
+        'or': { recognition: 'or-IN', synthesis: 'or-IN', name: 'Odia' },
+        'ur': { recognition: 'ur-IN', synthesis: 'ur-IN', name: 'Urdu' },
+        'as': { recognition: 'as-IN', synthesis: 'as-IN', name: 'Assamese' },
+        'ks': { recognition: 'ks-IN', synthesis: 'ks-IN', name: 'Kashmiri' },
+        'sd': { recognition: 'sd-IN', synthesis: 'sd-IN', name: 'Sindhi' },
+        'sa': { recognition: 'sa-IN', synthesis: 'sa-IN', name: 'Sanskrit' }
+    };
+
+    // Multilingual questions for each step
+    const multilingualQuestions = {
+        en: {
+            1: "Hello! I'm your AI assistant for finding the perfect PM Internship Scheme opportunity. Let's start by learning about your educational background. What is your current education level?",
+            2: "Great! Now, tell me about your skills. What are you good at? You can mention multiple skills like communication, programming, leadership, etc.",
+            3: "Excellent! What sectors or industries interest you the most? For example, technology, healthcare, finance, education, or any other field you're passionate about.",
+            4: "Perfect! Finally, where would you prefer to work? Please mention your preferred city or if you're open to remote work.",
+            completion: "Perfect! I have all the information I need. Let me find the best internship matches for you."
+        },
+        hi: {
+            1: "नमस्ते! मैं प्रधानमंत्री इंटर्नशिप योजना के लिए आपकी AI सहायक हूं। आइए आपकी शैक्षणिक पृष्ठभूमि के बारे में जानकारी लेते हैं। आपकी वर्तमान शिक्षा का स्तर क्या है?",
+            2: "बहुत बढ़िया! अब मुझे अपने कौशल के बारे में बताइए। आप किस चीज़ में अच्छे हैं? आप संचार, प्रोग्रामिंग, नेतृत्व आदि जैसे कई कौशल बता सकते हैं।",
+            3: "उत्कृष्ट! आपको कौन से क्षेत्र या उद्योग सबसे ज्यादा दिलचस्प लगते हैं? उदाहरण के लिए, प्रौद्योगिकी, स्वास्थ्य सेवा, वित्त, शिक्षा, या कोई अन्य क्षेत्र जिसमें आपकी रुचि है।",
+            4: "परफेक्ट! अंत में, आप कहाँ काम करना पसंद करेंगे? कृपया अपना पसंदीदा शहर बताएं या बताएं कि क्या आप रिमोट वर्क के लिए खुले हैं।",
+            completion: "परफेक्ट! मेरे पास सभी जानकारी है। मैं आपके लिए सबसे बेहतरीन इंटर्नशिप मैच ढूंढता हूं।"
+        },
+        ta: {
+            1: "வணக்கம்! பிரதமர் இன்டர்ன்ஷிப் திட்டத்திற்கான உங்கள் AI உதவியாளர் நான். உங்கள் கல்வி பின்னணியைப் பற்றி அறிந்துகொள்வதன் மூலம் தொடங்குவோம். உங்கள் தற்போதைய கல்வி நிலை என்ன?",
+            2: "அருமை! இப்போது, உங்கள் திறமைகளைப் பற்றி சொல்லுங்கள். நீங்கள் எதில் நல்லவர்? தொடர்பு, நிரலாக்கம், தலைமைத்துவம் போன்ற பல திறமைகளைக் குறிப்பிடலாம்.",
+            3: "சிறப்பு! எந்த துறைகள் அல்லது தொழில்கள் உங்களுக்கு மிகவும் சுவாரஸ்யமானவை? உदாहரணமாக, தொழில்நுட்பம், சுகாதாரம், நிதி, கல்வி அல்லது நீங்கள் ஆர்வமுள்ள வேறு எந்த துறை.",
+            4: "சரியானது! இறுதியாக, நீங்கள் எங்கு வேலை செய்ய விரும்புவீர்கள்? உங்கள் விருப்பமான நகரத்தைக் குறிப்பிடுங்கள் அல்லது தொலைநிலை வேலைக்கு நீங்கள் தயாரா என்று சொல்லுங்கள்.",
+            completion: "சரியானது! எனக்கு தேவையான எல்லா தகவல்களும் இருக்கின்றன. உங்களுக்கான சிறந்த இன்டர்ன்ஷிப் பொருத்தங்களைக் கண்டுபிடிக்கிறேன்."
+        },
+        te: {
+            1: "నమస్కారం! ప్రధానమంత్రి ఇంటర్న్‌షిప్ పథకం కోసం మీ AI సహాయకురాలిని నేను. మీ విద్యా నేపథ్యం గురించి తెలుసుకోవడం ద్వారా మొదలుపెట్టాలి. మీ ప్రస్తుత విద్యా స్థాయి ఏమిటి?",
+            2: "గొప్పది! ఇప్పుడు, మీ నైపుణ్యాల గురించి చెప్పండి. మీరు దేనిలో మంచివారు? కమ్యూనికేషన్, ప్రోగ్రామింగ్, లీడర్‌షిప్ వంటి అనేక నైపుణ్యాలను పేర్కొనవచ్చు.",
+            3: "అద్భుతం! ఏ రంగాలు లేదా పరిశ్రమలు మీకు అత్యంత ఆసక్తికరంగా అనిపిస్తాయి? ఉదాహరణకు, టెక్నాలజీ, హెల్త్‌కేర్, ఫైనాన్స్, ఎడ్యుకేషన్ లేదా మీరు ఆసక్తి చూపే ఏదైనా ఇతర రంగం.",
+            4: "పర్ఫెక్ట్! చివరిగా, మీరు ఎక్కడ పని చేయాలని అనుకుంటున్నారు? మీ ఇష్టమైన నగరాన్ని పేర్కొనండి లేదా రిమోట్ వర్క్ కోసం మీరు సిద్ధంగా ఉన్నారా అని చెప్పండి.",
+            completion: "పర్ఫెక్ట్! నాకు అవసరమైన అన్ని సమాచారం ఉంది. మీ కోసం అత్యుత్తమ ఇంటర్న్‌షిప్ మ్యాచ్‌లను కనుగొంటాను."
+        },
+        bn: {
+            1: "নমস্কার! প্রধানমন্ত্রী ইন্টার্নশিপ প্রকল্পের জন্য আমি আপনার AI সহায়ক। আপনার শিক্ষাগত পটভূমি সম্পর্কে জেনে নেওয়া দিয়ে শুরু করি। আপনার বর্তমান শিক্ষার স্তর কী?",
+            2: "চমৎকার! এখন, আপনার দক্ষতার কথা বলুন। আপনি কোন বিষয়ে ভাল? আপনি যোগাযোগ, প্রোগ্রামিং, নেতৃত্ব ইত্যাদির মতো একাধিক দক্ষতার কথা উল্লেখ করতে পারেন।",
+            3: "চমৎকার! কোন সেক্টর বা শিল্প আপনার কাছে সবচেয়ে আকর্ষণীয় লাগে? যেমন, প্রযুক্তি, স্বাস্থ্যসেবা, অর্থ, শিক্ষা, বা আপনার আগ্রহের অন্য কোনো ক্ষেত্র।",
+            4: "নিখুঁত! সবশেষে, আপনি কোথায় কাজ করতে চান? আপনার পছন্দের শহর উল্লেখ করুন বা বলুন যে আপনি রিমোট ওয়ার্কের জন্য প্রস্তুত কিনা।",
+            completion: "নিখুঁত! আমার কাছে প্রয়োজনীয় সব তথ্য আছে। আমি আপনার জন্য সেরা ইন্টার্নশিপ ম্যাচগুলি খুঁজে বের করি।"
+        },
+        kn: {
+            1: "ನಮಸ್ಕಾರ! ಪ್ರಧಾನಮಂತ್ರಿ ಇಂಟರ್ನ್‌ಶಿಪ್ ಯೋಜನೆಗಾಗಿ ನಾನು ನಿಮ್ಮ AI ಸಹಾಯಕ. ನಿಮ್ಮ ಶಿಕ್ಷಣ ಹಿನ್ನೆಲೆಯ ಬಗ್ಗೆ ತಿಳಿದುಕೊಳ್ಳುವುದರಿಂದ ಪ್ರಾರಂಭಿಸೋಣ. ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಶಿಕ್ಷಣ ಮಟ್ಟ ಏನು?",
+            2: "ಅತ್ಯುತ್ತಮ! ಈಗ, ನಿಮ್ಮ ಕೌಶಲ್ಯಗಳ ಬಗ್ಗೆ ಹೇಳಿ. ನೀವು ಯಾವುದರಲ್ಲಿ ಉತ್ತಮರು? ನೀವು ಸಂವಹನ, ಪ್ರೋಗ್ರಾಮಿಂಗ್, ನಾಯಕತ್ವ ಮುಂತಾದ ಅನೇಕ ಕೌಶಲ್ಯಗಳನ್ನು ಉಲ್ಲೇಖಿಸಬಹುದು.",
+            3: "ಅದ್ಭುತ! ಯಾವ ಕ್ಷೇತ್ರಗಳು ಅಥವಾ ಉದ್ಯಮಗಳು ನಿಮಗೆ ಅತ್ಯಂತ ಆಸಕ್ತಿದಾಯಕವಾಗಿವೆ? ಉದಾಹರಣೆಗೆ, ತಂತ್ರಜ್ಞಾನ, ಆರೋಗ್ಯ ಸೇವೆ, ಹಣಕಾಸು, ಶಿಕ್ಷಣ, ಅಥವಾ ನೀವು ಆಸಕ್ತಿ ಹೊಂದಿರುವ ಯಾವುದೇ ಇತರ ಕ್ಷೇತ್ರ.",
+            4: "ಪರಿಪೂರ್ಣ! ಅಂತಿಮವಾಗಿ, ನೀವು ಎಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಇಷ್ಟಪಡುತ್ತೀರಿ? ನಿಮ್ಮ ಆದ್ಯತೆಯ ನಗರವನ್ನು ಉಲ್ಲೇಖಿಸಿ ಅಥವಾ ರಿಮೋಟ್ ವರ್ಕ್‌ಗೆ ನೀವು ಸಿದ್ಧರಿದ್ದೀರಾ ಎಂದು ಹೇಳಿ.",
+            completion: "ಪರಿಪೂರ್ಣ! ನನಗೆ ಬೇಕಾದ ಎಲ್ಲಾ ಮಾಹಿತಿ ಇದೆ. ನಿಮಗಾಗಿ ಅತ್ಯುತ್ತಮ ಇಂಟರ್ನ್‌ಶಿಪ್ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ಹುಡುಕುತ್ತೇನೆ."
+        },
+        ml: {
+            1: "നമസ്കാരം! പ്രധാനമന്ത്രി ഇന്റേൺഷിപ്പ് പദ്ധതിയുടെ നിങ്ങളുടെ AI സഹായകനാണ് ഞാൻ. നിങ്ങളുടെ വിദ്യാഭ്യാസ പശ്ചാത്തലത്തെക്കുറിച്ച് അറിയുന്നതിലൂടെ ആരംഭിക്കാം. നിങ്ങളുടെ നിലവിലെ വിദ്യാഭ്യാസ നിലവാരം എന്താണ്?",
+            2: "വളരെ നല്ലത്! ഇപ്പോൾ, നിങ്ങളുടെ കഴിവുകളെക്കുറിച്ച് പറയൂ. നിങ്ങൾ എന്തിലാണ് നല്ലത്? ആശയവിനിമയം, പ്രോഗ്രാമിംഗ്, നേതൃത്വം തുടങ്ങിയ ഒന്നിലധികം കഴിവുകൾ നിങ്ങൾക്ക് പരാമർശിക്കാം.",
+            3: "മികച്ചത്! ഏത് മേഖലകളോ വ്യവസായങ്ങളോ നിങ്ങൾക്ക് ഏറ്റവും രസകരമായി തോന്നുന്നു? ഉദാഹരണത്തിന്, സാങ്കേതികവിദ്യ, ആരോഗ്യപരിരക്ഷ, ധനകാര്യം, വിദ്യാഭ്യാസം, അല്ലെങ്കിൽ നിങ്ങൾക്ക് താൽപ്പര്യമുള്ള മറ്റേതെങ്കിലും മേഖല.",
+            4: "പെർഫെക്റ്റ്! അവസാനമായി, നിങ്ങൾ എവിടെ ജോലി ചെയ്യാൻ ആഗ്രഹിക്കുന്നു? നിങ്ങളുടെ ഇഷ്ടമുള്ള നഗരം പരാമർശിക്കുക അല്ലെങ്കിൽ റിമോട്ട് വർക്കിന് നിങ്ങൾ തയ്യാറാണോ എന്ന് പറയുക.",
+            completion: "പെർഫെക്റ്റ്! എനിക്ക് ആവശ്യമായ എല്ലാ വിവരങ്ങളും ഉണ്ട്. നിങ്ങൾക്കായി ഏറ്റവും മികച്ച ഇന്റേൺഷിപ്പ് പൊരുത്തങ്ങൾ ഞാൻ കണ്ടെത്തുന്നു."
+        },
+        mr: {
+            1: "नमस्कार! पंतप्रधान इंटर्नशिप योजनेसाठी मी तुमची AI सहायक आहे. तुमच्या शैक्षणिक पार्श्वभूमी जाणून घेऊन सुरुवात करूया. तुमची सध्याची शिक्षणाची पातळी काय आहे?",
+            2: "अप्रतिम! आता, तुमच्या कौशल्यांबद्दल सांगा. तुम्ही कशात चांगले आहात? तुम्ही संवाद, प्रोग्रामिंग, नेतृत्व इत्यादी अनेक कौशल्यांचा उल्लेख करू शकता.",
+            3: "उत्कृष्ट! कोणती क्षेत्रे किंवा उद्योग तुम्हाला सर्वात जास्त मनोरंजक वाटतात? उदाहरणार्थ, तंत्रज्ञान, आरोग्यसेवा, वित्त, शिक्षण, किंवा तुमच्या आवडीचे इतर कोणतेही क्षेत्र.",
+            4: "परफेक्ट! शेवटी, तुम्हाला कुठे काम करायला आवडेल? तुमचे आवडते शहर नमूद करा किंवा रिमोट वर्कसाठी तुम्ही तयार आहात का ते सांगा.",
+            completion: "परफेक्ट! माझ्याकडे आवश्यक सर्व माहिती आहे. मी तुमच्यासाठी सर्वोत्तम इंटर्नशिप मॅच शोधतो."
+        },
+        gu: {
+            1: "નમસ્તે! પ્રધાનમંત્રી ઈન્ટર્નશીપ યોજના માટે હું તમારી AI સહાયક છું. તમારી શૈક્ષણિક પૃષ્ઠભૂમિ જાણીને શરૂઆત કરીએ. તમારું વર્તમાન શિક્ષણ સ્તર શું છે?",
+            2: "ખૂબ સરસ! હવે, તમારી કુશળતાઓ વિશે કહો. તમે શેમાં સારા છો? તમે વાતચીત, પ્રોગ્રામિંગ, નેતૃત્વ વગેરે જેવી અનેક કુશળતાઓનો ઉલ્લેખ કરી શકો છો.",
+            3: "ઉત્કૃષ્ટ! કયા ક્ષેત્રો અથવા ઉદ્યોગો તમને સૌથી વધુ રસપ્રદ લાગે છે? ઉદાહરણ તરીકે, ટેકનોલોજી, હેલ્થકેર, ફાઇનાન્સ, એજ્યુકેશન, અથવા તમને રસ હોય તેવો કોઈ અન્ય ક્ષેત્ર.",
+            4: "પરફેક્ટ! અંતમાં, તમે ક્યાં કામ કરવાનું પસંદ કરશો? તમારું પસંદીદા શહેર જણાવો અથવા રિમોટ વર્ક માટે તમે તૈયાર છો કે કેમ તે કહો.",
+            completion: "પરફેક્ટ! મારી પાસે જરૂરી બધી માહિતી છે. હું તમારા માટે શ્રેષ્ઠ ઈન્ટર્નશીપ મેચ શોધું છું."
+        },
+        pa: {
+            1: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਪ੍ਰਧਾਨ ਮੰਤਰੀ ਇੰਟਰਨਸ਼ਿਪ ਯੋਜਨਾ ਲਈ ਮੈਂ ਤੁਹਾਡੀ AI ਸਹਾਇਕ ਹਾਂ। ਤੁਹਾਡੀ ਸਿੱਖਿਆ ਦੀ ਪਿਛੋਕੜ ਬਾਰੇ ਜਾਣ ਕੇ ਸ਼ੁਰੂਆਤ ਕਰੀਏ। ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਸਿੱਖਿਆ ਦਾ ਪੱਧਰ ਕੀ ਹੈ?",
+            2: "ਸ਼ਾਨਦਾਰ! ਹੁਣ, ਤੁਹਾਡੇ ਹੁਨਰ ਬਾਰੇ ਦੱਸੋ। ਤੁਸੀਂ ਕਿਸ ਚੀਜ਼ ਵਿਚ ਚੰਗੇ ਹੋ? ਤੁਸੀਂ ਸੰਚਾਰ, ਪ੍ਰੋਗਰਾਮਿੰਗ, ਨੇਤ੍ਰਿਤਵ ਆਦਿ ਵਰਗੇ ਕਈ ਹੁਨਰਾਂ ਦਾ ਜ਼ਿਕਰ ਕਰ ਸਕਦੇ ਹੋ।",
+            3: "ਸ਼ਾਨਦਾਰ! ਕਿਹੜੇ ਖੇਤਰ ਜਾਂ ਉਦਯੋਗ ਤੁਹਾਨੂੰ ਸਭ ਤੋਂ ਦਿਲਚਸਪ ਲਗਦੇ ਹਨ? ਉਦਾਹਰਨ ਲਈ, ਤਕਨਾਲੋਜੀ, ਸਿਹਤ ਸੇਵਾ, ਵਿੱਤ, ਸਿੱਖਿਆ, ਜਾਂ ਤੁਹਾਡੀ ਦਿਲਚਸਪੀ ਦਾ ਕੋਈ ਹੋਰ ਖੇਤਰ।",
+            4: "ਸੰਪੂਰਨ! ਅੰਤ ਵਿਚ, ਤੁਸੀਂ ਕਿੱਥੇ ਕੰਮ ਕਰਨਾ ਪਸੰਦ ਕਰੋਗੇ? ਆਪਣਾ ਪਸੰਦੀਦਾ ਸ਼ਹਿਰ ਦੱਸੋ ਜਾਂ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਰਿਮੋਟ ਵਰਕ ਲਈ ਤਿਆਰ ਹੋ।",
+            completion: "ਸੰਪੂਰਨ! ਮੇਰੇ ਕੋਲ ਲੋੜੀਂਦੀ ਸਾਰੀ ਜਾਣਕਾਰੀ ਹੈ। ਮੈਂ ਤੁਹਾਡੇ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਇੰਟਰਨਸ਼ਿਪ ਮੈਚ ਲੱਭਦਾ ਹਾਂ।"
+        },
+        or: {
+            1: "ନମସ୍କାର! ପ୍ରଧାନମନ୍ତ୍ରୀ ଇଣ୍ଟର୍ନସିପ୍ ଯୋଜନା ପାଇଁ ମୁଁ ଆପଣଙ୍କର AI ସହାୟକ। ଆପଣଙ୍କର ଶିକ୍ଷାଗତ ପୃଷ୍ଠଭୂମି ବିଷୟରେ ଜାଣିବା ଠାରୁ ଆରମ୍ଭ କରିବା। ଆପଣଙ୍କର ବର୍ତ୍ତମାନର ଶିକ୍ଷା ସ୍ତର କ'ଣ?",
+            2: "ଅତ୍ୟନ୍ତ ଭଲ! ଏବେ, ଆପଣଙ୍କର ଦକ୍ଷତା ବିଷୟରେ କୁହନ୍ତୁ। ଆପଣ କ'ଣରେ ଭଲ? ଆପଣ ଯୋଗାଯୋଗ, ପ୍ରୋଗ୍ରାମିଂ, ନେତୃତ୍ୱ ଇତ୍ୟାଦି ଭଳି ଅନେକ ଦକ୍ଷତାର ଉଲ୍ଲେଖ କରିପାରିବେ।",
+            3: "ଉତ୍କୃଷ୍ଟ! କେଉଁ କ୍ଷେତ୍ର କିମ୍ବା ଶିଳ୍ପଗୁଡିକ ଆପଣଙ୍କ ପାଇଁ ସବୁଠାରୁ ଆକର୍ଷଣୀୟ? ଉଦାହରଣ ସ୍ୱରୂପ, ଟେକ୍ନୋଲୋଜି, ସ୍ୱାସ୍ଥ୍ୟସେବା, ଆର୍ଥିକ, ଶିକ୍ଷା, କିମ୍ବା ଆପଣଙ୍କର ଆଗ୍ରହର ଅନ୍ୟ କୌଣସି କ୍ଷେତ୍ର।",
+            4: "ନିଖୁଣ! ଶେଷରେ, ଆପଣ କେଉଁଠାରେ କାମ କରିବାକୁ ପସନ୍ଦ କରିବେ? ଆପଣଙ୍କର ପସନ୍ଦର ସହର ଉଲ୍ଲେଖ କରନ୍ତୁ କିମ୍ବା ରିମୋଟ୍ କାମ ପାଇଁ ଆପଣ ପ୍ରସ୍ତୁତ କି ନାହିଁ କୁହନ୍ତୁ।",
+            completion: "ନିଖୁଣ! ମୋର ଆବଶ୍ୟକୀୟ ସମସ୍ତ ତଥ୍ୟ ଅଛି। ମୁଁ ଆପଣଙ୍କ ପାଇଁ ସର୍ବୋତ୍ତମ ଇଣ୍ଟର୍ନସିପ୍ ମ୍ୟାଚ୍ ଖୋଜୁଛି।"
+        },
+        ur: {
+            1: "السلام علیکم! وزیر اعظم انٹرن شپ اسکیم کے لیے میں آپ کی AI اسسٹنٹ ہوں۔ آئیے آپ کی تعلیمی پس منظر کے بارے میں جان کر شروعات کرتے ہیں۔ آپ کی موجودہ تعلیم کا درجہ کیا ہے؟",
+            2: "بہترین! اب، مجھے اپنی مہارتوں کے بارے میں بتائیں۔ آپ کس چیز میں اچھے ہیں؟ آپ کمیونیکیشن، پروگرامنگ، قیادت وغیرہ جیسی متعدد مہارتوں کا ذکر کر سکتے ہیں۔",
+            3: "ممتاز! کون سے شعبے یا صنعتیں آپ کو سب سے زیادہ دلچسپ لگتی ہیں؟ مثال کے طور پر، ٹیکنالوجی، صحت کی دیکھ بھال، مالیات، تعلیم، یا آپ کی دلچسپی کا کوئی اور شعبہ۔",
+            4: "بہترین! آخر میں، آپ کہاں کام کرنا پسند کریں گے؟ اپنا پسندیدہ شہر بتائیں یا بتائیں کہ آیا آپ ریموٹ ورک کے لیے تیار ہیں۔",
+            completion: "بہترین! میرے پاس تمام ضروری معلومات موجود ہیں۔ میں آپ کے لیے بہترین انٹرن شپ میچ تلاش کر رہا ہوں۔"
+        }
+    };
+
+    // Voice status messages in multiple languages
+    const voiceStatusMessages = {
+        en: {
+            clickToSpeak: "Click the microphone to speak",
+            listening: "Listening... Please speak now",
+            recognized: "Speech recognized. Please confirm or try again.",
+            error: "Error recognizing speech. Please try again.",
+            speakClearly: "Speak clearly in your selected language"
+        },
+        hi: {
+            clickToSpeak: "बोलने के लिए माइक्रोफोन पर क्लिक करें",
+            listening: "सुन रहा हूँ... कृपया अभी बोलें",
+            recognized: "भाषण पहचान लिया गया। कृपया पुष्टि करें या फिर से कोशिश करें।",
+            error: "भाषण पहचानने में त्रुटि। कृपया फिर से कोशिश करें।",
+            speakClearly: "अपनी चयनित भाषा में स्पष्ट रूप से बोलें"
+        },
+        ta: {
+            clickToSpeak: "பேச மைக்ரோஃபோனைக் கிளிக் செய்யுங்கள்",
+            listening: "கேட்டுக்கொண்டிருக்கிறேன்... தயவுசெய்து இப்போது பேசுங்கள்",
+            recognized: "பேச்சு அடையாளம் காணப்பட்டது. தயவுசெய்து உறுதிப்படுத்துங்கள் அல்லது மீண்டும் முயற்சிக்கவும்।",
+            error: "பேச்சு அடையாளம் காண்பதில் பிழை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்.",
+            speakClearly: "நீங்கள் தேர்ந்தெடுத்த மொழியில் தெளிவாக பேசுங்கள்"
+        },
+        te: {
+            clickToSpeak: "మాట్లాడటానికి మైక్రోఫోన్‌ను క్లిక్ చేయండి",
+            listening: "వింటున్నాను... దయచేసి ఇప్పుడు మాట్లాడండి",
+            recognized: "స్పీచ్ గుర్తించబడింది. దయచేసి ధృవీకరించండి లేదా మళ్ళీ ప్రయత్నించండి।",
+            error: "స్పీచ్ గుర్తించడంలో లోపం. దయచేసి మళ్ళీ ప్రయత్నించండి.",
+            speakClearly: "మీరు ఎంచుకున్న భాషలో స్పష్టంగా మాట్లాడండి"
+        },
+        bn: {
+            clickToSpeak: "কথা বলতে মাইক্রোফোনে ক্লিক করুন",
+            listening: "শুনছি... দয়া করে এখনই কথা বলুন",
+            recognized: "বক্তৃতা চিহ্নিত হয়েছে। দয়া করে নিশ্চিত করুন বা আবার চেষ্টা করুন।",
+            error: "বক্তৃতা চিহ্নিতকরণে ত্রুটি। দয়া করে আবার চেষ্টা করুন।",
+            speakClearly: "আপনার নির্বাচিত ভাষায় স্পষ্ট করে কথা বলুন"
+        }
+    };
+
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeApp();
+        setupEventListeners();
+        checkBrowserCompatibility();
+        loadSelectedLanguage();
+    });
+
+    function initializeApp() {
+        // Initialize speech recognition if available
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            
+            // Set language based on selection
+            const langConfig = languageMapping[selectedLanguage] || languageMapping['en'];
+            recognition.lang = langConfig.recognition;
+
+            recognition.onstart = function() {
+                isListening = true;
+                updateMicrophoneState('listening');
+                const statusMsg = getVoiceStatusMessage('listening');
+                document.getElementById('voiceStatus').textContent = statusMsg;
+                document.getElementById('speechText').textContent = getVoiceStatusMessage('listening').split('...')[0] + '...';
+            };
+
+            recognition.onresult = function(event) {
+                let finalTranscript = '';
+                let interimTranscript = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript;
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+
+                const displayText = finalTranscript || interimTranscript;
+                document.getElementById('speechText').textContent = displayText || getVoiceStatusMessage('listening');
+                
+                if (finalTranscript) {
+                    document.getElementById('confirmBtn').disabled = false;
+                    updateMicrophoneState('ready');
+                    document.getElementById('voiceStatus').textContent = getVoiceStatusMessage('recognized');
+                }
+            };
+
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+                isListening = false;
+                updateMicrophoneState('ready');
+                document.getElementById('voiceStatus').textContent = getVoiceStatusMessage('error');
+                document.getElementById('speechText').textContent = getVoiceStatusMessage('error');
+            };
+
+            recognition.onend = function() {
+                isListening = false;
+                updateMicrophoneState('ready');
+            };
+        }
+
+        // Speak the first question in selected language
+        const currentQuestion = getCurrentQuestion();
+        document.getElementById('aiMessage').textContent = currentQuestion;
+        speakText(currentQuestion);
+    }
+
+    function setupEventListeners() {
+        // Microphone button
+        document.getElementById('microphoneBtn').addEventListener('click', toggleListening);
+
+        // Confirm button
+        document.getElementById('confirmBtn').addEventListener('click', confirmResponse);
+
+        // Retry button
+        document.getElementById('retryBtn').addEventListener('click', retryListening);
+
+        // Manual input toggle
+        document.getElementById('toggleManualBtn').addEventListener('click', toggleManualInput);
+
+        // Manual submit button
+        document.getElementById('manualSubmitBtn').addEventListener('click', submitManualInput);
+
+        // Manual input change handlers
+        document.getElementById('educationSelect').addEventListener('change', handleManualEducation);
+        document.querySelectorAll('.skill-checkbox').forEach(cb => {
+            cb.addEventListener('change', handleManualSkills);
+        });
+        document.querySelectorAll('.interest-checkbox').forEach(cb => {
+            cb.addEventListener('change', handleManualInterests);
+        });
+        document.getElementById('locationSelect').addEventListener('change', handleManualLocation);
+    }
+
+    function loadSelectedLanguage() {
+        const storedLanguage = localStorage.getItem('selectedLanguage');
+        const storedLanguageName = localStorage.getItem('selectedLanguageName');
+        
+        if (storedLanguage && storedLanguageName) {
+            selectedLanguage = storedLanguage;
+            selectedLanguageName = storedLanguageName;
+            document.getElementById('selectedLanguageDisplay').textContent = storedLanguageName;
+            
+            // Update speech recognition language if available
+            if (recognition && languageMapping[selectedLanguage]) {
+                recognition.lang = languageMapping[selectedLanguage].recognition;
+            }
+
+            // Update voice hint text
+            const hintMsg = getVoiceStatusMessage('speakClearly');
+            document.getElementById('voiceHint').textContent = hintMsg;
+        }
+    }
+
+    function getCurrentQuestion() {
+        const langQuestions = multilingualQuestions[selectedLanguage] || multilingualQuestions['en'];
+        return langQuestions[currentStep];
+    }
+
+    function getVoiceStatusMessage(type) {
+        const langMessages = voiceStatusMessages[selectedLanguage] || voiceStatusMessages['en'];
+        return langMessages[type] || voiceStatusMessages['en'][type];
+    }
+
+    function checkBrowserCompatibility() {
+        if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+            document.getElementById('compatibilityNotice').classList.remove('hidden');
+            document.getElementById('toggleManualBtn').click(); // Show manual input
+            document.getElementById('microphoneBtn').disabled = true;
+            document.getElementById('microphoneBtn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+    }
+
+    function toggleListening() {
+        if (!recognition) return;
+
+        if (isListening) {
+            recognition.stop();
+        } else {
+            document.getElementById('speechText').textContent = getVoiceStatusMessage('listening').split('...')[0] + '...';
+            document.getElementById('confirmBtn').disabled = true;
+            recognition.start();
+        }
+    }
+
+    function updateMicrophoneState(state) {
+        const micBtn = document.getElementById('microphoneBtn');
+        const micIcon = document.getElementById('micIcon');
+        
+        micBtn.classList.remove('voice-ready', 'voice-listening', 'voice-processing');
+        
+        switch(state) {
+            case 'listening':
+                micBtn.classList.add('voice-listening', 'bg-secondary', 'animate-pulse');
+                micBtn.classList.remove('bg-primary');
+                break;
+            case 'processing':
+                micBtn.classList.add('voice-processing', 'bg-accent');
+                micBtn.classList.remove('bg-primary', 'bg-secondary');
+                break;
+            default:
+                micBtn.classList.add('voice-ready', 'bg-primary');
+                micBtn.classList.remove('bg-secondary', 'bg-accent', 'animate-pulse');
+        }
+    }
+
+    function confirmResponse() {
+        const speechText = document.getElementById('speechText').textContent;
+        if (speechText && speechText !== 'Your speech will appear here...' && !speechText.includes('Listening')) {
+            processUserResponse(speechText);
+            addToConversation('user', speechText);
+            moveToNextStep();
+        }
+    }
+
+    function retryListening() {
+        document.getElementById('speechText').textContent = 'Your speech will appear here...';
+        document.getElementById('confirmBtn').disabled = true;
+        document.getElementById('voiceStatus').textContent = getVoiceStatusMessage('clickToSpeak');
+        updateMicrophoneState('ready');
+    }
+
+    function processUserResponse(response) {
+        switch(currentStep) {
+            case 1:
+                conversationData.education = response.toLowerCase();
+                break;
+            case 2:
+                conversationData.skills = extractSkills(response);
+                break;
+            case 3:
+                conversationData.interests = extractInterests(response);
+                break;
+            case 4:
+                conversationData.location = response.toLowerCase();
+                break;
+        }
+    }
+
+    function extractSkills(text) {
+        const skillKeywords = ['communication', 'leadership', 'programming', 'coding', 'data analysis', 'marketing', 'design', 'management', 'teamwork', 'problem solving'];
+        const foundSkills = [];
+        const lowerText = text.toLowerCase();
+        
+        skillKeywords.forEach(skill => {
+            if (lowerText.includes(skill)) {
+                foundSkills.push(skill);
+            }
+        });
+        
+        return foundSkills.length > 0 ? foundSkills : [text];
+    }
+
+    function extractInterests(text) {
+        const interestKeywords = ['technology', 'healthcare', 'finance', 'education', 'manufacturing', 'agriculture', 'government', 'startup', 'research'];
+        const foundInterests = [];
+        const lowerText = text.toLowerCase();
+        
+        interestKeywords.forEach(interest => {
+            if (lowerText.includes(interest)) {
+                foundInterests.push(interest);
+            }
+        });
+        
+        return foundInterests.length > 0 ? foundInterests : [text];
+    }
+
+    function addToConversation(sender, message) {
+        const conversationArea = document.getElementById('conversationArea');
+        const messageDiv = document.createElement('div');
+        
+        if (sender === 'user') {
+            messageDiv.innerHTML = `
+                <div class="flex items-start space-x-3 justify-end">
+                    <div class="bg-primary-50 rounded-lg p-4 max-w-md">
+                        <p class="text-text-primary">${message}</p>
+                    </div>
+                    <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                </div>
+            `;
+        } else {
+            messageDiv.innerHTML = `
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <div class="bg-secondary-50 rounded-lg p-4 max-w-md">
+                        <p class="text-text-primary">${message}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+        conversationArea.appendChild(messageDiv);
+        conversationArea.scrollTop = conversationArea.scrollHeight;
+    }
+
+    function moveToNextStep() {
+        currentStep++;
+        updateProgress();
+        
+        if (currentStep <= totalSteps) {
+            setTimeout(() => {
+                const nextQuestion = getCurrentQuestion();
+                addToConversation('ai', nextQuestion);
+                speakText(nextQuestion);
+                document.getElementById('aiMessage').textContent = nextQuestion;
+                
+                // Reset speech input
+                retryListening();
+                
+                // Show relevant manual input section
+                showRelevantManualSection();
+            }, 1000);
+        } else {
+            // All steps completed, navigate to recommendations
+            setTimeout(() => {
+                const langQuestions = multilingualQuestions[selectedLanguage] || multilingualQuestions['en'];
+                const completionMessage = langQuestions.completion;
+                addToConversation('ai', completionMessage);
+                speakText(completionMessage);
+                
+                // Store conversation data for recommendations page
+                localStorage.setItem('conversationData', JSON.stringify(conversationData));
+                
+                setTimeout(() => {
+                    window.location.href = 'internship_recommendations.html';
+                }, 3000);
+            }, 1000);
+        }
+    }
+
+    function updateProgress() {
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const progressPercentage = (currentStep / totalSteps) * 100;
+        
+        progressBar.style.width = progressPercentage + '%';
+        progressText.textContent = `Step ${Math.min(currentStep, totalSteps)} of ${totalSteps}`;
+        
+        // Update step indicators
+        for (let i = 1; i <= totalSteps; i++) {
+            const stepElement = document.getElementById(`step-${getStepName(i)}`);
+            const circle = stepElement.querySelector('div');
+            const text = stepElement.querySelector('span');
+            
+            if (i < currentStep) {
+                circle.className = 'w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-sm font-medium';
+                text.className = 'text-sm font-medium text-secondary';
+            } else if (i === currentStep) {
+                circle.className = 'w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-sm font-medium';
+                text.className = 'text-sm font-medium text-primary';
+            } else {
+                circle.className = 'w-8 h-8 rounded-full bg-border text-text-muted flex items-center justify-center text-sm font-medium';
+                text.className = 'text-sm text-text-muted';
+            }
+        }
+    }
+
+    function getStepName(step) {
+        const stepNames = ['education', 'skills', 'interests', 'location'];
+        return stepNames[step - 1];
+    }
+
+    function speakText(text) {
+        if (synth && text) {
+            synth.cancel(); // Cancel any ongoing speech
+            
+            const langConfig = languageMapping[selectedLanguage] || languageMapping['en'];
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Configure utterance for selected language
+            utterance.lang = langConfig.synthesis;
+            utterance.rate = selectedLanguage === 'en' ? 0.9 : 0.8; // Slightly slower for non-English
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            // Error handling
+            utterance.onerror = function(event) {
+                console.error('Speech synthesis error:', event);
+            };
+
+            utterance.onstart = function() {
+                updateMicrophoneState('processing');
+            };
+
+            utterance.onend = function() {
+                updateMicrophoneState('ready');
+            };
+
+            // Find appropriate voice for the language
+            const voices = synth.getVoices();
+            const preferredVoice = voices.find(voice => 
+                voice.lang.startsWith(selectedLanguage) || 
+                voice.lang === langConfig.synthesis
+            );
+            
+            if (preferredVoice) {
+                utterance.voice = preferredVoice;
+            }
+
+            synth.speak(utterance);
+        }
+    }
+
+    function toggleManualInput() {
+        const manualArea = document.getElementById('manualInputArea');
+        const toggleBtn = document.getElementById('toggleManualBtn');
+        
+        if (manualArea.classList.contains('hidden')) {
+            manualArea.classList.remove('hidden');
+            toggleBtn.textContent = 'Hide Manual Options';
+            showRelevantManualSection();
+        } else {
+            manualArea.classList.add('hidden');
+            toggleBtn.textContent = 'Show Manual Options';
+        }
+    }
+
+    function showRelevantManualSection() {
+        // Hide all sections first
+        document.querySelectorAll('#educationSection, #skillsSection, #interestsSection, #locationSection').forEach(section => {
+            section.classList.add('hidden');
+        });
+        
+        // Show current step section
+        const sectionNames = ['educationSection', 'skillsSection', 'interestsSection', 'locationSection'];
+        if (currentStep <= totalSteps) {
+            document.getElementById(sectionNames[currentStep - 1]).classList.remove('hidden');
+        }
+    }
+
+    function handleManualEducation() {
+        const value = document.getElementById('educationSelect').value;
+        if (value) {
+            conversationData.education = value;
+            addToConversation('user', `Education Level: ${value}`);
+            moveToNextStep();
+        }
+    }
+
+    function handleManualSkills() {
+        const checkedSkills = Array.from(document.querySelectorAll('.skill-checkbox:checked')).map(cb => cb.value);
+        if (checkedSkills.length > 0) {
+            conversationData.skills = checkedSkills;
+        }
+    }
+
+    function handleManualInterests() {
+        const checkedInterests = Array.from(document.querySelectorAll('.interest-checkbox:checked')).map(cb => cb.value);
+        if (checkedInterests.length > 0) {
+            conversationData.interests = checkedInterests;
+        }
+    }
+
+    function handleManualLocation() {
+        const value = document.getElementById('locationSelect').value;
+        if (value) {
+            conversationData.location = value;
+            addToConversation('user', `Location Preference: ${value}`);
+            moveToNextStep();
+        }
+    }
+
+    function submitManualInput() {
+        let canSubmit = false;
+        let responseText = '';
+        
+        switch(currentStep) {
+            case 1:
+                const education = document.getElementById('educationSelect').value;
+                if (education) {
+                    conversationData.education = education;
+                    responseText = `Education Level: ${education}`;
+                    canSubmit = true;
+                }
+                break;
+            case 2:
+                const skills = Array.from(document.querySelectorAll('.skill-checkbox:checked')).map(cb => cb.value);
+                if (skills.length > 0) {
+                    conversationData.skills = skills;
+                    responseText = `Skills: ${skills.join(', ')}`;
+                    canSubmit = true;
+                }
+                break;
+            case 3:
+                const interests = Array.from(document.querySelectorAll('.interest-checkbox:checked')).map(cb => cb.value);
+                if (interests.length > 0) {
+                    conversationData.interests = interests;
+                    responseText = `Interests: ${interests.join(', ')}`;
+                    canSubmit = true;
+                }
+                break;
+            case 4:
+                const location = document.getElementById('locationSelect').value;
+                if (location) {
+                    conversationData.location = location;
+                    responseText = `Location: ${location}`;
+                    canSubmit = true;
+                }
+                break;
+        }
+        
+        if (canSubmit) {
+            addToConversation('user', responseText);
+            moveToNextStep();
+        } else {
+            alert('Please make a selection before submitting.');
+        }
+    }
+
+    // Load voices when available (for better language support)
+    if (synth) {
+        synth.addEventListener('voiceschanged', function() {
+            // Voices are now loaded, no additional action needed
+            // The speakText function will automatically select appropriate voices
+        });
+    }
+
+    // Keyboard accessibility
+    document.addEventListener('keydown', function(e) {
+        if (e.key === ' ' && e.target.id === 'microphoneBtn') {
+            e.preventDefault();
+            toggleListening();
+        }
+    });
+</script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
